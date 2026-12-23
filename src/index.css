@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+
+  --color-maroon-deep: #3d1310;
+  --color-maroon: #571e1a;
+  --color-maroon-soft: #6e2822;
+  --color-parchment: #f3e2ce;
+  --color-parchment-light: #f9efe2;
+  --color-parchment-warm: #e8cfb3;
+  --color-gold: #c9923d;
+  --color-gold-bright: #ebc87e;
+  --color-gold-deep: #8c5c19;
+  --color-terracotta: #b84a39;
+  --color-ink: #3c1c16;
+  --color-ink-muted: #6f4a40;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #3d1310;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #f3e2ce;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+/* Subtle archival parchment grain overlay */
+.parchment-texture {
+  background-color: #f3e2ce;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 248, 236, 0.72) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(224, 189, 150, 0.42) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.maroon-velvet {
+  background-color: #521a16;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 72, 46, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(36, 9, 7, 0.65) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Ornate antique gold gradient text */
+.text-gold-foil {
+  background: linear-gradient(135deg, #b87c24 0%, #f0d08a 42%, #c9923d 68%, #9b6417 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-foil-dark {
+  background: linear-gradient(135deg, #8b5413 0%, #bf7f29 50%, #7c470c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D perspective for carved temple doors */
+.doors-perspective {
+  perspective: 1800px;
+  perspective-origin: 50% 45%;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Ambient keyframes */
+@keyframes floatDust {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-110px) translateX(18px) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.58;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes sealGlow {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(235, 195, 110, 0.35), 0 8px 26px rgba(26, 7, 5, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(235, 195, 110, 0.65), 0 10px 30px rgba(26, 7, 5, 0.65);
+  }
+}
+
+.animate-float-dust {
+  animation: floatDust linear infinite;
+}
+
+.animate-gentle-sway {
+  transform-origin: top center;
+  animation: gentleSway 5.6s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.6s ease-in-out infinite;
+}
+
+.animate-seal-glow {
+  animation: sealGlow 3.2s ease-in-out infinite;
+}
+
+/* Custom hairline antique scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #3d1310;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 146, 61, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 146, 61, 0.72);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-dust,
+  .animate-gentle-sway,
+  .animate-soft-pulse,
+  .animate-seal-glow {
+    animation: none !important;
+  }
+}

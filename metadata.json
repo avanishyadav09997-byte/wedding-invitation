@@ -1,0 +1,6 @@
+{
+  "name": "Raghav & Siya — Royal Wedding Invitation",
+  "description": "An interactive royal Indian wedding invitation with an unrolling scroll reveal, carved temple doors, celebration itinerary, photo gallery, live countdown, RSVP, and custom personalization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
